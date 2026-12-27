@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Rentrer chez moi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:dark;--ink:#f6ecd8;--soft:#d9c9a8;--glow:#ffb765;--dark:#0a0d0f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--dark);color:var(--ink);font:17px/1.6 "Libre Caslon Text",Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:6px}
+[hidden]{display:none!important}
+#c,#frost{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#c{cursor:grab}#c:active{cursor:grabbing}
+#frost{pointer-events:none}
+#ombre{position:fixed;inset:auto 0 0 0;height:72%;pointer-events:none;opacity:0;transition:opacity 1.4s;background:radial-gradient(120% 100% at 12% 100%,#06080bdd 0%,#06080b99 34%,#06080b00 72%)}
+#ombre.on{opacity:1}
+#texte{position:fixed;left:clamp(22px,6vw,88px);bottom:clamp(92px,13vh,132px);max-width:min(82vw,32em);pointer-events:none;font-size:clamp(18px,2.1vw,25px);line-height:1.52;text-shadow:0 1px 14px #000c,0 0 2px #0009}
+#texte h2{font:400 1.25em/1.2 "Libre Caslon Text",Georgia,serif;font-style:italic;color:var(--soft);margin-bottom:.55em}
+#texte p{opacity:0;transform:translateY(8px);filter:blur(5px);transition:opacity 1.1s,transform 1.3s,filter 1.1s}
+#texte p.v{opacity:1;transform:none;filter:none}
+#texte.out p,#texte.out h2{opacity:0;filter:blur(6px);transition-duration:.6s}
+#texte .s{height:.7em}
+.toile{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .8s}
+#texte .mot{display:inline-block;transition:transform 1.6s,opacity 1.6s,filter 1.6s}
+#texte .stab{width:fit-content;background:linear-gradient(#ffe500a8,#ffe500a8) 0 60%/var(--k,0%) 78% no-repeat}
+.pochette{position:fixed;z-index:3;transform-origin:center;box-shadow:0 30px 90px #000c;border-radius:3px;pointer-events:none}
+.carton{position:fixed;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:0 8vw 6vh;font:400 clamp(34px,5.6vw,76px)/1.12 "Libre Caslon Display",Georgia,serif;text-wrap:balance;text-shadow:0 2px 40px #000,0 0 6px #0008;pointer-events:none}
+#heure{z-index:1;position:fixed;left:clamp(20px,6vw,86px);top:clamp(58px,9vh,84px);font:400 clamp(58px,10vw,132px)/.9 "Libre Caslon Display",Georgia,serif;color:var(--ink);opacity:0;transition:opacity 1.6s;pointer-events:none;text-shadow:0 2px 40px #000a}
+#heure.v{opacity:.94}
+#signe{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);min-height:48px;padding:10px 24px;font-style:italic;font-size:16px;color:var(--ink);opacity:0;transition:opacity .8s;pointer-events:none;text-align:center;text-shadow:0 1px 10px #000;white-space:nowrap;border-radius:40px;background:#080b0e8f}
+#signe.v{opacity:1}
+#signe.b{pointer-events:auto;touch-action:none}
+#signe svg{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);overflow:visible;pointer-events:none}
+#signe path{fill:none;stroke:var(--glow);stroke-width:2.5;stroke-linecap:round;opacity:.95}
+#signe path.f{stroke:#f6ecd8;opacity:.32;stroke-width:1.3}
+.pt{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;will-change:transform;transition:opacity .7s;opacity:1}
+.pt.loin{opacity:0;pointer-events:none}
+.pt i{width:15px;height:15px;border-radius:52% 48% 55% 45%/50% 56% 44% 50%;background:#ffe3b5;box-shadow:0 0 0 7px #ffcf8a2b,0 0 26px 8px #ffb76566;animation:p 3.2s ease-in-out infinite;transition:transform .35s}
+.pt.pas i{width:34px;height:12px;border-radius:50%;background:#ffe3b533;box-shadow:0 0 0 1.5px #ffe3b5aa,0 0 22px 4px #ffb7653a}
+.pt.lu i{background:#cfc6b4;box-shadow:0 0 0 6px #cfc6b41f}
+.pt span{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(76vw,20em);text-align:center;line-height:1.3;font-style:italic;font-size:16px;opacity:0;transition:opacity .35s;text-shadow:0 1px 8px #000,0 0 3px #000;pointer-events:none}
+.pt:hover span,.pt:focus-visible span,.pt.pres span{opacity:1}.pt:hover i{transform:scale(1.35)}
+@keyframes p{50%{transform:scale(1.18)}}
+#bord{position:fixed;top:50%;width:64px;height:64px;margin-top:-32px;opacity:0;transition:opacity .6s;pointer-events:none;color:var(--glow);filter:drop-shadow(0 1px 6px #000)}
+#bord.g{left:8px;opacity:1}#bord.d{right:8px;opacity:1;transform:scaleX(-1)}
+#haut::before{content:'';position:absolute;inset:0 0 auto 0;height:min(34vh,260px);background:linear-gradient(#06080ba8,#06080b00);z-index:-1}
+#haut{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:10px clamp(10px,3vw,30px);pointer-events:none}
+#haut button{pointer-events:auto;min-height:44px;padding:8px 12px;font-style:italic;font-size:16px;opacity:.82;text-shadow:0 1px 8px #000}
+#haut button:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+#lumtel{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.1s;mix-blend-mode:screen;background:radial-gradient(64% 58% at 74% 108%,#9cc8ffcc 0%,#4f86d688 26%,#23468a44 52%,#0000 78%)}
+#lumtel.v{opacity:.62}
+#lumtel.vib{animation:lt 1.5s ease-in-out 2}
+@keyframes lt{0%,100%{opacity:.62}18%{opacity:1}36%{opacity:.5}54%{opacity:.95}}
+#tel{position:fixed;right:clamp(22px,8vw,120px);top:clamp(150px,27vh,260px);max-width:min(66vw,17em);text-align:right;opacity:0;filter:blur(6px);transition:opacity 1s,filter 1s;pointer-events:none;color:#e4efff;text-shadow:0 0 26px #7fb0ffaa,0 1px 12px #000d,0 0 3px #000a}
+#tel.v{opacity:1;filter:none;pointer-events:auto}
+#tel.vib{animation:vib .09s linear 7 alternate}
+@keyframes vib{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+#tel::before{content:'';position:absolute;inset:-46px -70px;z-index:-1;background:radial-gradient(closest-side,#05080de0,#05080d99 48%,#05080d00)}
+#tel div{display:block;padding:10px 0}
+#tel b{display:block;font:400 clamp(30px,4vw,46px)/1 "Libre Caslon Display",Georgia,serif;margin-bottom:.22em}
+#tel em{display:block;font-style:italic;font-size:clamp(20px,2.3vw,28px);line-height:1.3}
+.pt.nu{width:92px;height:76px;margin:-44px 0 0 -46px}.pt.nu i{opacity:0}.pt.nu span{top:60px}.pt.nu:hover i,.pt.nu:focus-visible i{opacity:.0}
+.pt.obj i{width:9px;height:9px;position:relative;top:-25px;box-shadow:0 0 0 5px #ffcf8a2b,0 0 18px 6px #ffb76555}.pt.obj.lu i{box-shadow:0 0 0 4px #cfc6b41f}.pt.obj span{top:44px}
+.pt.bout{width:58px;height:58px;margin:-29px 0 0 -29px;cursor:pointer}.pt.bout span{display:none}
+.pt.clos i{background:#0000;box-shadow:inset 0 0 0 1.5px #ffe3b577;animation:none}
+.pt.clos span{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){#feuille.v,#feuille.out{animation:none}}
+.pt.guide i{width:18px;height:18px;background:#fff0cf;box-shadow:0 0 0 10px #ffcf8a55,0 0 60px 28px #ffb765b0;animation:g 3.6s ease-in-out infinite}
+.pt.guide.pas i{width:42px;height:15px;background:#ffe3b599;box-shadow:0 0 0 2px #ffe3b5,0 0 44px 14px #ffb76588}
+@keyframes g{50%{transform:scale(1.28);filter:brightness(1.25)}}
+#biblio{position:fixed;inset:0;z-index:5;overflow:auto;overscroll-behavior:contain;background:radial-gradient(90% 80% at 50% 40%,#0a080666,#060504cc);display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4vh,44px) 16px 32px;animation:vient .7s both}
+#biblio h2{font:400 clamp(32px,4.4vw,52px)/1.1 "Libre Caslon Display",Georgia,serif;margin:auto 0 clamp(6px,2vh,22px);text-align:center}
+#rayons{--n:4;display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(1040px,100%);margin-bottom:auto}
+.ouvrage{--h:min(27vh,232px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:22px 0 0;min-width:0;perspective:900px}
+.vol{position:relative;display:block;height:var(--h);aspect-ratio:.72;transform-style:preserve-3d;transform:rotateY(-14deg);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:1}
+.carre .vol{height:calc(var(--h)*.88);aspect-ratio:1}
+.vol img{display:block;width:100%;height:100%;border-radius:2px 3px 3px 2px;box-shadow:14px 6px 26px #000a}
+.vol::before{content:'';position:absolute;top:0;bottom:0;left:0;width:18px;background:linear-gradient(90deg,#0007,#0001),var(--t);transform-origin:0 50%;transform:rotateY(90deg);border-radius:2px 0 0 2px}
+.vol::after{content:'';position:absolute;inset:0;border-radius:2px 3px 3px 2px;background:linear-gradient(90deg,#fff3 0,#0005 2.2%,#fff2 4.4%,#fff0 9%,#fff0 70%,#0003)}
+.ouvrage:hover .vol,.ouvrage:focus-visible .vol{transform:rotateY(-4deg) translate3d(0,-10px,46px)}
+.ouvrage::before{content:'';position:relative;order:1;display:block;height:clamp(20px,3.2vh,30px);width:100%;margin-top:-9px;background:url(img/planche.webp) 0 0/calc(var(--n)*100%) 100%;box-shadow:0 10px 14px #000a;clip-path:inset(0 0 -40px 0)}
+.ouvrage:nth-child(4n+2)::before{background-position:33.33% 0}.ouvrage:nth-child(4n+3)::before{background-position:66.67% 0}.ouvrage:nth-child(4n)::before{background-position:100% 0}
+.nom{order:2;font-style:italic;font-size:16px;line-height:1.25;height:3.6em;padding:9px 8px 0;text-align:center;color:var(--soft);text-wrap:balance;transition:color .3s}
+.ouvrage:hover .nom,.ouvrage:focus-visible .nom{color:var(--ink)}.ouvrage:focus-visible{outline-offset:-2px}
+#fermeB,#livre nav button,#fermeI{min-height:48px;padding:10px 18px;font-style:italic;font-size:17px;border-radius:30px;opacity:.86}
+#fermeB:hover,#livre nav button:hover:not(:disabled),#fermeI:hover{opacity:1;background:#f6ecd81c}
+@keyframes vient{from{opacity:0}}
+#livre{position:fixed;inset:0;z-index:5;background:radial-gradient(80% 80% at 50% 45%,#0b080666,#050403cc);animation:vient .6s both;overflow:hidden}
+#scene3{position:absolute;inset:14px 0 74px;display:grid;place-items:center;perspective:3400px;perspective-origin:50% 42%}
+#table{position:relative;transform-style:preserve-3d;touch-action:none;cursor:pointer;opacity:0}
+#livre.pret #table{opacity:1;animation:pose .8s cubic-bezier(.2,.75,.25,1) backwards}
+@keyframes pose{from{opacity:0;scale:.86;translate:0 34px}}
+.page{position:absolute;top:0;width:var(--w);height:100%;color:#2a1f17;background:#f1e9d7 url(img/papier.webp);overflow:hidden;font-size:var(--c)}
+#table>.page{box-shadow:0 26px 60px #000a}
+.page.rien{background:none;box-shadow:none!important}
+.page::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#3a261059 0,#3a26102e 3.5%,#3a261010 11%,#fff0 24%,#fff0 90%,#3a261014)}
+.page.gauche::after{transform:scaleX(-1)}
+.zone{position:absolute;inset:8.5% 10% 10.5% 13%}
+.gauche .zone{inset:8.5% 13% 10.5% 10%}
+.corps{position:relative;font-size:1em;line-height:1.58}
+.zone.court{display:flex;flex-direction:column;justify-content:center;padding-bottom:6%}
+.corps p{padding-left:1.3em;text-indent:-1.3em;text-wrap:pretty}.corps p.r{padding-left:2.8em}
+.corps h3,.zone>h3{font:400 1.62em/1.18 "Libre Caslon Display",Georgia,serif;margin-bottom:.8em;text-wrap:balance}
+.blanc{height:.85em}
+.folio{position:absolute;bottom:4%;left:13%;right:10%;text-align:center;font-style:italic;font-size:.82em;color:#6d5b48}.gauche .folio{left:10%;right:13%}
+.g-couv,.g-dos,.g-garde{background:var(--t);border-radius:2px 4px 4px 2px}.g-dos{border-radius:4px 2px 2px 4px}
+.g-couv img{display:block;width:100%;height:100%}
+.g-couv::after,.g-dos::after{background:linear-gradient(90deg,#fff3 0,#0006 2%,#fff2 3.8%,#fff0 8%)}
+.g-dos{background:linear-gradient(#0002,#0004),var(--t)}
+.g-garde{background:linear-gradient(#f6ecd80d,#0003),var(--t)}
+.g-titre .zone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:14%}
+.g-titre h2,.g-chap h2{font:400 2.7em/1.1 "Libre Caslon Display",Georgia,serif;text-wrap:balance;text-align:center}
+.g-titre em{margin-top:1.6em;font-size:1.05em;color:#6d5b48}
+.g-chap .zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5em}
+.g-chap h2{font-size:2.05em}
+.g-chap img{width:min(74%,calc(var(--c)*18));aspect-ratio:1;box-shadow:0 .5em 1.6em #2a1f1766}
+.table{display:flex;flex-direction:column}
+.table button{display:flex;gap:1em;align-items:baseline;justify-content:space-between;text-align:left;padding:.42em 0;min-height:2.3em;color:#2a1f17;line-height:1.3;border-bottom:1px solid #6d5b4833}
+.table button i{color:#6d5b48}.table button:hover{color:#8a3a12}.table .petit{padding:.08em 0;min-height:1.72em;font-size:.93em}
+.table .tout{font-style:italic;border:0;color:#8a3a12}
+.feuillet{position:absolute;top:0;height:100%;width:0;transform-style:preserve-3d;pointer-events:none;z-index:3}
+.lame{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.face{position:absolute;inset:0 auto 0 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.verso{transform:rotateY(180deg);left:auto;right:0}
+.face .page{right:auto}
+.lumiere{position:absolute;inset:0;background:#1d1209;opacity:0}
+.ombreF{position:absolute;top:0;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#1a0f0599,#1a0f0544 60%,#1a0f0500);opacity:0;pointer-events:none;z-index:2}
+#livre nav{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
+#ouL{flex:0 1 20em;min-width:0;text-align:center;font-style:italic;color:var(--soft);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+#livre nav svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#livre nav button:disabled{opacity:.25;cursor:default}
+#indexL{position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;background:#0a0705fa;padding:18px 20px 60px;animation:vient .35s both}
+#indexL>div{width:min(100%,900px);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 26px}
+#indexL h3{grid-column:1/-1;font:400 28px/1.2 "Libre Caslon Display",Georgia,serif;margin:34px 0 8px;color:var(--glow)}
+#indexL div button{text-align:left;min-height:46px;padding:8px 0;font-size:18px;line-height:1.3;border-bottom:1px solid #f6ecd826}
+#indexL div button:hover{color:var(--glow)}#indexL .sans{font-style:italic;color:var(--soft)}
+#fermeI{position:sticky;top:0;display:block;margin:0 auto;background:#080605e6;z-index:1}
+@media(max-width:760px){#rayons{--n:2;width:min(440px,100%)}.ouvrage{--h:min(25vh,190px);padding-top:16px}.ouvrage:nth-child(odd)::before{background-position:0 0}.ouvrage:nth-child(even)::before{background-position:100% 0}.nom{font-size:15px}#ouL{display:none}#livre nav{justify-content:space-between}#scene3{inset:10px 0 72px}#table>.page.g-couv.carre{background:none;box-shadow:none}.g-couv.carre img{--s:min(var(--w),var(--hp));width:var(--s);height:var(--s);position:absolute;left:calc((var(--w) - var(--s))/2);top:calc((var(--hp) - var(--s))*.42);box-shadow:0 26px 60px #000a}.g-couv.carre::after{display:none}.g-couv:not(.carre) img{object-fit:cover}}
+@media(max-height:520px){.ouvrage{--h:150px}}
+@media(prefers-reduced-motion:reduce){#biblio,#livre,#livre.pret #table,#indexL,.pt.guide i{animation:none}.vol{transition:none}}
+#haut #son{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:10px 12px;opacity:.62}
+#son svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 5px #000)}
+#son .x,#son.muet .o{display:none}#son.muet .x{display:block}
+#titre{z-index:6;position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.6s;background:radial-gradient(60% 46% at 50% 48%,#06080bcc,#06080b55 70%,#06080b22)}
+#titre.out{opacity:0;pointer-events:none}
+#titre h1{font:400 clamp(46px,8.4vw,112px)/1 "Libre Caslon Display",Georgia,serif;text-wrap:balance;text-shadow:0 2px 40px #000}
+#titre p{margin-top:18px;font-style:italic;color:var(--soft);font-size:18px}
+#entrer{margin-top:44px;min-height:54px;min-width:210px;padding:12px 34px;border-radius:40px;background:#f6ecd8;color:#1b1410;font-size:19px}
+#entrer:disabled{background:none;color:var(--soft);font-style:italic}
+#heures{position:fixed;inset:0;z-index:5;background:#080b0eee;display:grid;place-content:safe center;padding:20px;overflow:auto}
+#heures div{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px 10px;width:min(88vw,760px)}
+#heures h2{font:400 34px "Libre Caslon Display",serif;margin-bottom:14px}
+#heures button{min-height:52px;font:400 25px "Libre Caslon Display",serif;text-align:left;border-bottom:1px solid #f6ecd833}
+#heures .long{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+#heures .long button{font-size:21px;min-height:46px;padding:4px 0}
+#heures button:hover{color:var(--glow)}
+#heures #ferme{font:italic 17px "Libre Caslon Text",serif;border:0;margin-top:18px}
+@media(max-width:600px){#signe{white-space:normal;width:92vw;bottom:14px}#texte{max-width:88vw}#heures button{font-size:22px}}
+@media(max-height:480px){#heure{font-size:46px;top:46px}#texte{font-size:16px;line-height:1.38;bottom:62px}#signe{bottom:4px}}
+@media(prefers-reduced-motion:reduce){.pt i,#tel.vib,#lumtel.vib{animation:none}}
+</style></head><body>
+<canvas id="c" aria-label="Vue peinte de la maison"></canvas><canvas id="frost" hidden></canvas>
+<div id="ombre"></div><div id="heure" aria-hidden="true"></div><div id="texte" aria-live="polite"></div>
+<div id="pts"></div>
+<svg id="bord" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 14Q22 28 20 32q3 6 21 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div id="lumtel" aria-hidden="true"></div><button id="tel" aria-label="Message"><div><b></b><em></em></div></button>
+<div id="feuille" hidden tabindex="0" aria-label="Un poème"></div><div id="choix" hidden></div>
+<div id="biblio" role="dialog" aria-modal="true" aria-label="La bibliothèque" hidden><h2>La bibliothèque</h2><div id="rayons"></div><button id="fermeB">Fermer</button></div>
+<div id="livre" role="dialog" aria-modal="true" aria-label="Un recueil" hidden><div id="scene3"><div id="table"></div></div><nav><button id="fermeL">Reposer</button><button id="somL">Sommaire</button><span id="ouL"></span><button id="precL" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.4 7.6"/></svg></button><button id="suivL" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.4 7.6"/></svg></button></nav><div id="indexL" hidden><button id="fermeI">Revenir au livre</button><div></div></div></div><button id="signe"><span></span><svg preserveAspectRatio="none" viewBox="0 0 200 60" hidden><path class="f" d="M22 34C18 12 70 7 108 8c44 1 74 8 72 24-2 17-44 22-86 21C52 52 20 47 23 28"/><path class="g" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M22 34C18 12 70 7 108 8c44 1 74 8 72 24-2 17-44 22-86 21C52 52 20 47 23 28"/></svg></button>
+<div id="haut"><button id="quitter" hidden></button><span></span><button id="son" aria-pressed="true" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.9h3.4l4.7 4V5.6L7.4 9.6Z"/><path class="o" d="M15.2 9.1c1.5 1.7 1.5 4.2 0 5.9M17.9 6.7c3 3 3 7.7 0 10.7"/><path class="x" d="M15.6 9.6l5 5M20.6 9.6l-5 5"/></svg></button><button id="bheures" hidden>Les heures</button></div>
+<div id="heures" hidden><h2>Jeudi</h2><div></div><button id="ferme">Fermer</button></div>
+<div id="titre"><h1>Rentrer chez moi</h1><p>Noam Fitoussi</p><button id="entrer" disabled>La peinture sèche…</button></div>
+<script type="module" src="main.js"></script>
+</body></html>
