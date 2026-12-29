@@ -145,6 +145,30 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-rad
 #haut #son{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:10px 12px;opacity:.62}
 #son svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 5px #000)}
 #son .x,#son.muet .o{display:none}#son.muet .x{display:block}
+#feuille{position:fixed;z-index:4;left:50%;top:46%;translate:-50% -50%;width:min(470px,calc(100vw - 36px));max-height:min(76vh,680px);overflow:auto;overscroll-behavior:contain;padding:clamp(30px,5.4vh,50px) clamp(26px,5vw,46px);background:linear-gradient(#0000 49.6%,#3a261012 50%,#0000 50.8%),url(img/papier.webp),var(--papier);background-blend-mode:normal,multiply;background-color:var(--papier);color:#2a1f17;box-shadow:0 34px 90px #000b;font-size:19px;line-height:1.55;outline:none;-webkit-user-select:text;user-select:text}
+#feuille.court{min-height:min(330px,58vh);display:flex;flex-direction:column;justify-content:center}
+#feuille.v{animation:deplie .75s cubic-bezier(.2,.8,.25,1) both}#feuille.out{animation:replie .45s cubic-bezier(.6,0,.8,.4) both}#feuille.plie{overflow:hidden;box-shadow:none;animation:none}
+@keyframes deplie{from{opacity:0;clip-path:polygon(4% 60%,50% 42%,96% 60%,76% 74%,24% 74%);transform:scale(.7)}45%{opacity:1;clip-path:polygon(0 25%,50% 25%,100% 25%,100% 75%,0 75%)}to{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,0 100%);transform:none}}
+@keyframes replie{to{opacity:0;clip-path:polygon(4% 60%,50% 42%,96% 60%,76% 74%,24% 74%);transform:scale(.62)}from{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,0 100%)}}
+#feuille h2{font:400 1.7em/1.15 "Libre Caslon Display",Georgia,serif;margin-bottom:.7em;text-wrap:balance}
+#feuille p{padding-left:1.2em;text-indent:-1.2em}#feuille p.s{height:.9em}
+#feuille .mot,#feuille .sig{padding:0;text-indent:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(21px,2.6vw,26px);line-height:1.45;font-style:italic}
+#feuille .sig{margin-top:1.1em;text-align:right;font-size:18px;color:#6d5b48}
+.motplie{transition:opacity .3s}
+#feuille form>label{display:block;font-style:italic;color:#6d5b48;font-size:17px}
+#feuille textarea,#feuille form>input{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px solid #6d5b4888;border-radius:0;padding:6px 2px;margin:0 0 18px;outline:none;-webkit-user-select:text;user-select:text}
+#feuille textarea{resize:none;font-size:21px;font-style:italic;line-height:34px;height:182px;border:0;padding:4px 2px;background:repeating-linear-gradient(#0000 0 32.5px,#6d5b4855 32.5px 34px) local 0 4px}
+#feuille textarea::placeholder{color:#7d6c59}
+#feuille textarea:focus-visible,#feuille form>input:focus-visible{background-color:#fff5;box-shadow:0 0 0 2px #7a4a22}
+#feuille fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:2px}#feuille legend{font-style:italic;color:#6d5b48;font-size:17px;margin-bottom:4px;padding:0}
+#feuille fieldset label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:7px 0;cursor:pointer;line-height:1.35}
+#feuille fieldset input{appearance:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid #6d5b48;border-radius:50%;cursor:pointer}#feuille fieldset input:checked{border:6.5px solid #7a3d1c}#feuille fieldset input:focus-visible{outline:2px solid #7a4a22;outline-offset:3px}
+#feuille .essai{padding:0;text-indent:0;font-size:16.5px;line-height:1.45;font-style:italic;color:#6d5b48}
+#feuille small{display:block;font-size:15px;color:#6d5b48}
+#motE{min-height:1.5em;margin-top:2px;font-size:16px;color:#6d5b48;padding:0!important;text-indent:0!important}#motE.non{color:#8f2413}
+.gestes{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}.gestes button{min-height:48px;padding:10px 22px;border-radius:30px;font-style:italic;font-size:18px;color:#2a1f17}.gestes button:first-child{background:#5b2f18;color:#fbf1de}.gestes button:hover{filter:brightness(1.15)}.gestes button:disabled{opacity:.6}.gestes button:focus-visible{outline:2px solid #7a4a22;outline-offset:3px}
+@media(max-height:760px){#feuille.ecrit{padding-top:22px;padding-bottom:14px;max-height:calc(100dvh - 24px);top:50%}#feuille.ecrit textarea{height:114px;margin-bottom:10px}#feuille.ecrit form>input{margin-bottom:8px;padding:2px}#feuille.ecrit fieldset label{padding:4px 0}}
+@media(max-width:480px){.gestes button{padding:10px 16px;font-size:17px}}
 #titre{z-index:6;position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.6s;background:radial-gradient(60% 46% at 50% 48%,#06080bcc,#06080b55 70%,#06080b22)}
 #titre.out{opacity:0;pointer-events:none}
 #titre h1{font:400 clamp(46px,8.4vw,112px)/1 "Libre Caslon Display",Georgia,serif;text-wrap:balance;text-shadow:0 2px 40px #000}

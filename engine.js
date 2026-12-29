@@ -18,7 +18,7 @@ ${NOISE}
 #ifdef CAVE
 uniform sampler2D vide,ids; uniform float pris[48]; uniform float brille[48]; uniform vec2 bande;
 #endif
-#ifdef HERBE
+#if defined(HERBE)||defined(LAC)
 uniform sampler2D ids;
 #endif
 vec3 lire(vec2 uv,float b){ vec3 c=texture2D(map,uv,b).rgb;
@@ -33,7 +33,11 @@ void main(){
   vec2 wob=(vec2(n2(q*46.+st*3.7),n2(q*46.+19.+st*2.3))-.5)*.0011;
   wob+=(vec2(fbm(q*9.+t*.35),fbm(q*9.+31.-t*.3))-.5)*wet*.05;
   wob+=(vec2(n2(q*3.+t*.2),n2(q*3.+11.))-.5)*drunk*.03;
-  if(houle>.001){ float bas=.5-vUv.y; float m=smoothstep(.004,.03,bas)*(1.-smoothstep(.17,.25,bas))*houle; if(cote>.5){ float la=max(.004,bas*3.14159),lo=(vUv.x-.5)*6.28318,rr=1.85/tan(la); vec2 pp=vec2(sin(lo),cos(lo))*rr; float rv=-3.6+(pp.y>0.?.0034:.0010)*pp.y*pp.y; m*=smoothstep(-.1,1.2,rv-pp.x)*.8; } vec2 g=vec2(q.x*(26.+60.*(1.-bas*3.)),bas*150.); wob+=vec2(n2(g+vec2(t*.5,-t*1.1))-.5,(n2(g*.6+vec2(-t*.4,-t*.9)+7.)-.5)*1.4)*m*(.0018+bas*.018); }
+  if(houle>.001){ float bas=.5-vUv.y; float m=smoothstep(.004,.03,bas)*(1.-smoothstep(.17,.25,bas))*houle; if(cote>.5){ float la=max(.004,bas*3.14159),lo=(vUv.x-.5)*6.28318,rr=1.85/tan(la); vec2 pp=vec2(sin(lo),cos(lo))*rr; float rv=-3.6+(pp.y>0.?.0034:.0010)*pp.y*pp.y; m*=smoothstep(-.1,1.2,rv-pp.x)*.8; } 
+#ifdef LAC
+    m=(smoothstep(.004,.02,bas)*(1.-.65*smoothstep(.10,.30,bas)))*houle*texture2D(ids,vUv).g;
+#endif
+    vec2 g=vec2(q.x*(26.+60.*(1.-bas*3.)),bas*150.); wob+=vec2(n2(g+vec2(t*.5,-t*1.1))-.5,(n2(g*.6+vec2(-t*.4,-t*.9)+7.)-.5)*1.4)*m*(.0018+bas*.018); }
 #ifdef HERBE
   { float hb=texture2D(ids,vUv).g; float raf=n2(q*2.4+vec2(t*.21,t*.04)); wob+=vec2(sin(t*1.2+q.x*37.+raf*6.)*.6+(raf-.5)*2.4,sin(t*1.05)*.55+sin(t*.8+q.x*23.)*.15)*hb*.0050*souffle; } // le vent dans l'herbe, et la pièce qui respire
 #endif
@@ -56,7 +60,7 @@ void main(){
   gl_FragColor=vec4(c,a);
 }`;
 
-const PLUS={S_cave:'CAVE',S_herbe:'HERBE'}; // deux lieux ont une carte en plus : qui est bouteille, qui est herbe
+const PLUS={S_cave:'CAVE',S_herbe:'HERBE',S_lac:'LAC'}; // deux lieux ont une carte en plus : qui est bouteille, qui est herbe
 export class Engine {
   constructor(canvas){
     this.r=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
